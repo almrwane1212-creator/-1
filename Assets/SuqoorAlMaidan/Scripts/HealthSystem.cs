@@ -25,8 +25,8 @@ namespace SuqoorAlMaidan
         {
             if (IsDead || amount <= 0) return;
             int absorbed = Mathf.Min(armor, Mathf.CeilToInt(amount * 0.6f));
-            armor -= absorbed;
-            amount -= absorbed;
+            armor = Mathf.Max(0, armor - absorbed);
+            amount = Mathf.Max(0, amount - absorbed);
             AudioFeedback.PlayDamage();
             CurrentHealth = Mathf.Max(0, CurrentHealth - amount);
             onHealthChanged?.Invoke(CurrentHealth, maxHealth);

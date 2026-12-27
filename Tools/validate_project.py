@@ -106,6 +106,9 @@ safe_zone = assets / "Scripts" / "SafeZoneController.cs"
 if safe_zone.exists():
     safe_zone_text = safe_zone.read_text(encoding="utf-8", errors="replace")
     for token in [
+        "startRadius = Mathf.Max(0f, startRadius);",
+        "endRadius = Mathf.Clamp(endRadius, 0f, startRadius);",
+        "damagePerTick = Mathf.Max(0, damagePerTick);",
         "shrinkDuration = Mathf.Max(0.01f, shrinkDuration);",
         "damageTick = Mathf.Max(0.05f, damageTick);",
     ]:
@@ -119,6 +122,8 @@ if health.exists():
         "maxHealth = Mathf.Max(1, maxHealth);",
         "maxArmor = Mathf.Max(0, maxArmor);",
         "armor = Mathf.Clamp(armor, 0, maxArmor);",
+        "armor = Mathf.Max(0, armor - absorbed);",
+        "amount = Mathf.Max(0, amount - absorbed);",
         "public void AddArmor(int amount)",
     ]:
         if token not in health_text:
@@ -193,6 +198,70 @@ if enemy_ai.exists():
     ]:
         if token not in enemy_text:
             errors.append(f"EnemySoldierAI missing runtime guard or LOS contract: {token}")
+
+scene_transition = assets / "Scripts" / "SceneTransitionManager.cs"
+if scene_transition.exists():
+    transition_text = scene_transition.read_text(encoding="utf-8", errors="replace")
+    for token in [
+        "private void OnDestroy()",
+        "if (string.IsNullOrWhiteSpace(sceneName))",
+        "sceneName = sceneName.Trim();",
+        "Time.timeScale = 1f;",
+    ]:
+        if token not in transition_text:
+            errors.append(f"SceneTransitionManager missing safe transition contract: {token}")
+
+result_ui = assets / "Scripts" / "MatchResultUI.cs"
+if result_ui.exists():
+    result_text = result_ui.read_text(encoding="utf-8", errors="replace")
+    for token in [
+        "retry.onClick.AddListener(RetryMatch);",
+        "menu.onClick.AddListener(ReturnToMenu);",
+        "private void RetryMatch()",
+        "private void ReturnToMenu()",
+        "else SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);",
+    ]:
+        if token not in result_text:
+            errors.append(f"MatchResultUI missing safe result action contract: {token}")
+
+pause_menu = assets / "Scripts" / "PauseMenuController.cs"
+if pause_menu.exists():
+    pause_text = pause_menu.read_text(encoding="utf-8", errors="replace")
+    for token in [
+        "paused = false;",
+        "private void OnDestroy()",
+        "Time.timeScale = 1f;",
+        "Time.timeScale = paused ? 0f : 1f;",
+    ]:
+        if token not in pause_text:
+            errors.append(f"PauseMenuController missing safe pause contract: {token}")
+
+vehicle_input = assets / "Scripts" / "VehicleInput.cs"
+if vehicle_input.exists():
+    vehicle_text = vehicle_input.read_text(encoding="utf-8", errors="replace")
+    for token in ["public static void Reset()", "EnterPressed = false"]:
+        if token not in vehicle_text:
+            errors.append(f"VehicleInput missing reset contract: {token}")
+
+if (assets / "Scripts" / "SceneTransitionManager.cs").exists():
+    transition_text = (assets / "Scripts" / "SceneTransitionManager.cs").read_text(encoding="utf-8", errors="replace")
+    for token in ["MobileInputBridge.Reset();", "VehicleInput.Reset();"]:
+        if token not in transition_text:
+            errors.append(f"SceneTransitionManager missing input reset: {token}")
+
+vehicle = assets / "Scripts" / "VehicleController.cs"
+if vehicle.exists():
+    vehicle_text = vehicle.read_text(encoding="utf-8", errors="replace")
+    for token in [
+        "private void Awake()",
+        "driveSpeed = Mathf.Max(0f, driveSpeed);",
+        "turnSpeed = Mathf.Max(0f, turnSpeed);",
+        "forward = Mathf.Clamp(forward, -1f, 1f);",
+        "turn = Mathf.Clamp(turn, -1f, 1f);",
+        "VehicleInput.Reset();",
+    ]:
+        if token not in vehicle_text:
+            errors.append(f"VehicleController missing runtime guard: {token}")
 
 if errors:
     print("PROJECT_VALIDATION=FAILED")

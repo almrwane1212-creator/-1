@@ -12,11 +12,19 @@ namespace SuqoorAlMaidan
         private CharacterController characterController;
         private ThirdPersonCamera cameraFollow;
 
+        private void Awake()
+        {
+            driveSpeed = Mathf.Max(0f, driveSpeed);
+            turnSpeed = Mathf.Max(0f, turnSpeed);
+        }
+
         private void Update()
         {
             if (!IsOccupied) return;
             float forward = Mathf.Abs(MobileInputBridge.Vertical) > 0.01f ? MobileInputBridge.Vertical : Input.GetAxis("Vertical");
             float turn = Mathf.Abs(MobileInputBridge.Horizontal) > 0.01f ? MobileInputBridge.Horizontal : Input.GetAxis("Horizontal");
+            forward = Mathf.Clamp(forward, -1f, 1f);
+            turn = Mathf.Clamp(turn, -1f, 1f);
             transform.position += transform.forward * forward * driveSpeed * Time.deltaTime;
             transform.Rotate(0f, turn * turnSpeed * Time.deltaTime, 0f);
             if (Input.GetKeyDown(KeyCode.E) || VehicleInput.ConsumeEnter()) ExitVehicle();
@@ -40,6 +48,7 @@ namespace SuqoorAlMaidan
         public void ExitVehicle()
         {
             if (!IsOccupied || !driver) return;
+            VehicleInput.Reset();
             playerController = driver.GetComponent<PlayerController>(); characterController = driver.GetComponent<CharacterController>();
             driver.transform.SetParent(null); driver.transform.position = transform.position + transform.right * 2f + Vector3.up;
             Renderer[] renderers = driver.GetComponentsInChildren<Renderer>();

@@ -11,8 +11,14 @@ namespace SuqoorAlMaidan
 
         private void Start()
         {
+            paused = false;
             Time.timeScale = 1f;
             BuildPanel();
+        }
+
+        private void OnDestroy()
+        {
+            Time.timeScale = 1f;
         }
 
         private void Update()
@@ -23,7 +29,8 @@ namespace SuqoorAlMaidan
 
         public void TogglePause()
         {
-            paused = !paused; Time.timeScale = paused ? 0f : 1f;
+            paused = !paused;
+            Time.timeScale = paused ? 0f : 1f;
             if (panel) panel.SetActive(paused);
             Cursor.lockState = paused ? CursorLockMode.None : CursorLockMode.Locked;
             Cursor.visible = paused;

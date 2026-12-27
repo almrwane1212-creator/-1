@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.UI;
+using UnityEngine.SceneManagement;
 
 namespace SuqoorAlMaidan
 {
@@ -26,9 +27,9 @@ namespace SuqoorAlMaidan
             statsText = CreateText(panel.transform, "", 28, new Vector2(0f, 70f), new Vector2(700f, 170f));
             statsText.alignment = TextAnchor.MiddleCenter;
             Button retry = CreateButton(panel.transform, "إعادة المرحلة", new Vector2(-150f, -175f));
-            retry.onClick.AddListener(() => FindObjectOfType<SceneTransitionManager>().ReloadCurrentScene());
+            retry.onClick.AddListener(RetryMatch);
             Button menu = CreateButton(panel.transform, "القائمة الرئيسية", new Vector2(150f, -175f));
-            menu.onClick.AddListener(() => FindObjectOfType<SceneTransitionManager>().LoadMainMenu());
+            menu.onClick.AddListener(ReturnToMenu);
             panel.SetActive(false);
             IsShowing = false;
         }
@@ -53,6 +54,22 @@ namespace SuqoorAlMaidan
             statsText.text = message + $"\n\nالإقصاءات: {kills}\nالنقاط: {score}\nالرتبة: {rank}";
             panel.SetActive(true);
             Cursor.lockState = CursorLockMode.None; Cursor.visible = true;
+        }
+
+        private void RetryMatch()
+        {
+            Time.timeScale = 1f;
+            SceneTransitionManager manager = FindObjectOfType<SceneTransitionManager>();
+            if (manager) manager.ReloadCurrentScene();
+            else SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
+        }
+
+        private void ReturnToMenu()
+        {
+            Time.timeScale = 1f;
+            SceneTransitionManager manager = FindObjectOfType<SceneTransitionManager>();
+            if (manager) manager.LoadMainMenu();
+            else if (Application.CanStreamedLevelBeLoaded(SceneTransitionManager.MainMenuScene)) SceneManager.LoadScene(SceneTransitionManager.MainMenuScene);
         }
 
         private Text CreateText(Transform parent, string value, int size, Vector2 position, Vector2 dimensions)

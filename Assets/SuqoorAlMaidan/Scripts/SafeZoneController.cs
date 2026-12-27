@@ -16,6 +16,9 @@ namespace SuqoorAlMaidan
 
         private void Start()
         {
+            startRadius = Mathf.Max(0f, startRadius);
+            endRadius = Mathf.Clamp(endRadius, 0f, startRadius);
+            damagePerTick = Mathf.Max(0, damagePerTick);
             shrinkDuration = Mathf.Max(0.01f, shrinkDuration);
             damageTick = Mathf.Max(0.05f, damageTick);
             GameObject target = GameObject.FindGameObjectWithTag("Player");

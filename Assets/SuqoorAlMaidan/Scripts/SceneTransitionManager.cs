@@ -17,9 +17,18 @@ namespace SuqoorAlMaidan
             DontDestroyOnLoad(gameObject);
         }
 
+        private void OnDestroy()
+        {
+            if (Instance == this) Instance = null;
+        }
+
         public void LoadMainMenu() => LoadScene(MainMenuScene);
         public void LoadTraining() => LoadScene(TrainingScene);
-        public void ReloadCurrentScene() => SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
+        public void ReloadCurrentScene()
+        {
+            Time.timeScale = 1f;
+            SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
+        }
         public void QuitGame()
         {
 #if UNITY_EDITOR
@@ -31,8 +40,23 @@ namespace SuqoorAlMaidan
 
         public void LoadScene(string sceneName)
         {
-            if (Application.CanStreamedLevelBeLoaded(sceneName)) SceneManager.LoadScene(sceneName);
-            else Debug.LogError($"المشهد غير موجود في Build Settings: {sceneName}");
+            if (string.IsNullOrWhiteSpace(sceneName))
+            {
+                Debug.LogError("لا يمكن الانتقال إلى مشهد فارغ.");
+                return;
+            }
+
+            sceneName = sceneName.Trim();
+            if (!Application.CanStreamedLevelBeLoaded(sceneName))
+            {
+                Debug.LogError($"المشهد غير موجود في Build Settings: {sceneName}");
+                return;
+            }
+
+            Time.timeScale = 1f;
+            MobileInputBridge.Reset();
+            VehicleInput.Reset();
+            SceneManager.LoadScene(sceneName);
         }
     }
 }
