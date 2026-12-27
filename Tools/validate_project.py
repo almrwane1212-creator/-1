@@ -45,6 +45,7 @@ if workflow.exists():
         "needs: validate-project",
         "actions/upload-artifact@v4",
         "Builds/Android/SuqoorAlMaidan.apk",
+        "androidExportType: androidPackage",
         "build-windows:",
         "targetPlatform: StandaloneWindows64",
         "buildMethod: BuildAutomation.BuildWindows",

@@ -40,7 +40,7 @@ jobs:
           unityVersion: ${{ env.UNITY_VERSION }}
           buildMethod: BuildAutomation.BuildAndroid
           customParameters: -nographics -quit
-          androidExportType: apk
+          androidExportType: androidPackage
           androidKeystoreName: ${{ secrets.ANDROID_KEYSTORE_NAME }}
           androidKeystoreBase64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
           androidKeystorePass: ${{ secrets.ANDROID_KEYSTORE_PASS }}
@@ -60,9 +60,7 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: suqoor-al-maidan-unity-logs
-          path: |
-            /home/runner/.config/unity3d/Editor.log
-            /root/.config/unity3d/Editor.log
+          path: /home/runner/.config/unity3d/Editor.log
           if-no-files-found: warn
           retention-days: 14
 
