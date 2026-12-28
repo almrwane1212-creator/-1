@@ -14,7 +14,14 @@ namespace SuqoorAlMaidan
         private CharacterController controller;
         private Vector3 verticalVelocity;
 
-        private void Awake() => controller = GetComponent<CharacterController>();
+        private void Awake()
+        {
+            controller = GetComponent<CharacterController>();
+            walkSpeed = Mathf.Max(0f, walkSpeed);
+            sprintSpeed = Mathf.Max(walkSpeed, sprintSpeed);
+            jumpHeight = Mathf.Max(0f, jumpHeight);
+            gravity = Mathf.Min(-0.01f, gravity);
+        }
 
         private void Update()
         {

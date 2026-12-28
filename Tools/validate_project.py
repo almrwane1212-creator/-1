@@ -264,6 +264,18 @@ if vehicle.exists():
         if token not in vehicle_text:
             errors.append(f"VehicleController missing runtime guard: {token}")
 
+player = assets / "Scripts" / "PlayerController.cs"
+if player.exists():
+    player_text = player.read_text(encoding="utf-8", errors="replace")
+    for token in [
+        "walkSpeed = Mathf.Max(0f, walkSpeed);",
+        "sprintSpeed = Mathf.Max(walkSpeed, sprintSpeed);",
+        "jumpHeight = Mathf.Max(0f, jumpHeight);",
+        "gravity = Mathf.Min(-0.01f, gravity);",
+    ]:
+        if token not in player_text:
+            errors.append(f"PlayerController missing movement guard: {token}")
+
 if errors:
     print("PROJECT_VALIDATION=FAILED")
     for error in errors:
