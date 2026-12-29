@@ -194,6 +194,10 @@ if enemy_ai.exists():
         "detectionRange = Mathf.Max(0.1f, detectionRange);",
         "attackRange = Mathf.Clamp(attackRange, 0.1f, detectionRange);",
         "attackCooldown = Mathf.Max(0.05f, attackCooldown);",
+        "if (!IsMovementBlocked(flat.normalized, distance))",
+        "if (!IsMovementBlocked(direction.normalized, direction.magnitude))",
+        "private bool IsMovementBlocked(Vector3 direction, float distance)",
+        "return hit.collider.GetComponentInParent<HealthSystem>() != playerHealth;",
         "if (!Physics.Raycast(transform.position + Vector3.up, direction, out RaycastHit hit, distance)) return false;",
         "return hit.collider.GetComponentInParent<HealthSystem>() == playerHealth;",
     ]:

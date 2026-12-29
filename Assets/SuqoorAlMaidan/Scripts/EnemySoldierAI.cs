@@ -87,7 +87,8 @@ namespace SuqoorAlMaidan
             bool hasLineOfSight = HasLineOfSight(flat.normalized, distance);
             if (distance > attackRange || !hasLineOfSight)
             {
-                transform.position += flat.normalized * moveSpeed * Time.deltaTime;
+                if (!IsMovementBlocked(flat.normalized, distance))
+                    transform.position += flat.normalized * moveSpeed * Time.deltaTime;
                 transform.forward = Vector3.Slerp(transform.forward, flat.normalized, 8f * Time.deltaTime);
             }
             else if (Time.time >= nextAttack)
@@ -104,9 +105,18 @@ namespace SuqoorAlMaidan
                 patrolPoint = homePosition + new Vector3(Random.Range(-4f, 4f), 0f, Random.Range(-4f, 4f));
             else
             {
-                transform.position += direction.normalized * (moveSpeed * 0.35f) * Time.deltaTime;
+                if (!IsMovementBlocked(direction.normalized, direction.magnitude))
+                    transform.position += direction.normalized * (moveSpeed * 0.35f) * Time.deltaTime;
                 transform.forward = Vector3.Slerp(transform.forward, direction.normalized, 5f * Time.deltaTime);
             }
+        }
+
+        private bool IsMovementBlocked(Vector3 direction, float distance)
+        {
+            if (direction.sqrMagnitude < 0.0001f) return false;
+            float probeDistance = Mathf.Min(distance, Mathf.Max(0.5f, moveSpeed * Time.deltaTime + 0.25f));
+            if (!Physics.Raycast(transform.position + Vector3.up, direction, out RaycastHit hit, probeDistance)) return false;
+            return hit.collider.GetComponentInParent<HealthSystem>() != playerHealth;
         }
 
         private bool HasLineOfSight(Vector3 direction, float distance)
