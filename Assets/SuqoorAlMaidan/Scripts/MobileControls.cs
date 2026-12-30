@@ -27,6 +27,16 @@ namespace SuqoorAlMaidan
             CreateButton("ركوب", new Vector2(-225f, -45f), new Vector2(130f, 60f), MobileButtonAction.Vehicle);
         }
 
+        private void OnApplicationFocus(bool hasFocus)
+        {
+            if (!hasFocus) MobileInputBridge.Reset();
+        }
+
+        private void OnApplicationPause(bool paused)
+        {
+            if (paused) MobileInputBridge.Reset();
+        }
+
         private void CreateButton(string label, Vector2 position, Vector2 size, MobileButtonAction action)
         {
             GameObject obj = new GameObject("Touch_" + label); obj.transform.SetParent(transform, false);

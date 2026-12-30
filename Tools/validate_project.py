@@ -175,6 +175,18 @@ if mobile_input.exists():
         if token not in mobile_input_text:
             errors.append(f"MobileInputBridge missing input safety contract: {token}")
 
+mobile_controls = assets / "Scripts" / "MobileControls.cs"
+if mobile_controls.exists():
+    mobile_controls_text = mobile_controls.read_text(encoding="utf-8", errors="replace")
+    for token in [
+        "private void OnApplicationFocus(bool hasFocus)",
+        "private void OnApplicationPause(bool paused)",
+        "if (!hasFocus) MobileInputBridge.Reset();",
+        "if (paused) MobileInputBridge.Reset();",
+    ]:
+        if token not in mobile_controls_text:
+            errors.append(f"MobileControls missing focus safety contract: {token}")
+
 weapon = assets / "Scripts" / "WeaponController.cs"
 if weapon.exists():
     weapon_text = weapon.read_text(encoding="utf-8", errors="replace")
