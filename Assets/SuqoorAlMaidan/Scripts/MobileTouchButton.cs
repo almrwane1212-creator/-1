@@ -22,6 +22,8 @@ namespace SuqoorAlMaidan
         public void OnPointerUp(PointerEventData eventData) => SetState(false);
         public void OnPointerExit(PointerEventData eventData) => SetState(false);
 
+        private void OnDisable() => SetState(false);
+
         private void SetState(bool pressed)
         {
             switch (action)

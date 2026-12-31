@@ -187,6 +187,16 @@ if mobile_controls.exists():
         if token not in mobile_controls_text:
             errors.append(f"MobileControls missing focus safety contract: {token}")
 
+touch_button = assets / "Scripts" / "MobileTouchButton.cs"
+if touch_button.exists():
+    touch_button_text = touch_button.read_text(encoding="utf-8", errors="replace")
+    for token in [
+        "private void OnDisable() => SetState(false);",
+        "public void OnPointerExit(PointerEventData eventData) => SetState(false);",
+    ]:
+        if token not in touch_button_text:
+            errors.append(f"MobileTouchButton missing release safety contract: {token}")
+
 weapon = assets / "Scripts" / "WeaponController.cs"
 if weapon.exists():
     weapon_text = weapon.read_text(encoding="utf-8", errors="replace")
