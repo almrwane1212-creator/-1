@@ -76,7 +76,7 @@
 
 تم تأمين `WeaponController` ليمنع التلقيم أو إضافة الذخيرة عندما تكون مخازن السلاح غير مهيأة أو لا تحتوي على فهرس السلاح الحالي.
 
-تمت إضافة Workflow باسم `Request Unity manual activation file` يستخدم `game-ci/unity-request-activation-file@v2` ويرفع ملف ALF كـArtifact، مع توثيق تحويله إلى ULF عبر بوابة Unity وحفظه في Secret باسم `UNITY_LICENSE`. تم رفعه إلى GitHub، لكن طلب `workflow_dispatch` رُفض برسالة `Workflow does not have 'workflow_dispatch' trigger`، كما ظهرت Runs فاشلة بلا Jobs عند تحديث الملف؛ لذلك لم يُنشأ ALF أو ULF أو Artifact فعليًا، ولا يُعد مسار التفعيل متحققًا بعد.
+تم إصلاح مشكلة `workflow_dispatch` بإعادة إنشاء الملف باسم `request-unity-activation.yml` بصيغة GitHub القياسية. تم تشغيله يدويًا على GitHub بنجاح، وظهر Job فعلي، لكن Action القديم `game-ci/unity-request-activation-file@v2` أبلغ أنه لم يعد مدعومًا. لذلك استُبدل Workflow ليستخدم الطريقة الحالية: إنشاء `.ulf` من Unity Hub ثم التحقق الآمن من أسرار `UNITY_LICENSE` و`UNITY_EMAIL` و`UNITY_PASSWORD` دون طباعة قيمها. لم يتم إنشاء ALF أو APK، وهذا متوقع لأن GameCI لم يعد يدعم توليد ALF عبر ذلك Action.
 
 ## ما لم يمكن اختباره في هذه البيئة
 

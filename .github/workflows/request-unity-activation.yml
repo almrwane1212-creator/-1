@@ -1,4 +1,4 @@
-name: Request Unity manual activation file
+name: Verify Unity license for CI
 
 on:
   workflow_dispatch:
@@ -6,24 +6,20 @@ on:
 permissions:
   contents: read
 
-env:
-  UNITY_VERSION: 2022.3.40f1
-
 jobs:
-  request-activation-file:
-    name: Generate Unity ALF activation file
+  verify-unity-license:
+    name: Verify Unity license secrets
     runs-on: ubuntu-latest
     steps:
-      - name: Generate manual activation file
-        id: getManualLicenseFile
-        uses: game-ci/unity-request-activation-file@v2
-        with:
-          unityVersion: ${{ env.UNITY_VERSION }}
-
-      - name: Upload Unity ALF artifact
-        uses: actions/upload-artifact@v4
-        with:
-          name: Unity-${{ env.UNITY_VERSION }}-manual-activation
-          path: ${{ steps.getManualLicenseFile.outputs.filePath }}
-          if-no-files-found: error
-          retention-days: 7
+      - name: Check required Unity secrets are configured
+        env:
+          UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
+          UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
+          UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
+        run: |
+          set -euo pipefail
+          test -n "$UNITY_LICENSE" || { echo "UNITY_LICENSE is missing"; exit 1; }
+          test -n "$UNITY_EMAIL" || { echo "UNITY_EMAIL is missing"; exit 1; }
+          test -n "$UNITY_PASSWORD" || { echo "UNITY_PASSWORD is missing"; exit 1; }
+          echo "Unity license secrets are configured. Values were not printed."
+          echo "Use the Unity Hub .ulf file for UNITY_LICENSE; GameCI no longer supports generating ALF files in CI."

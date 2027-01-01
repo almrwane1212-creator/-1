@@ -67,7 +67,7 @@
 
 ### تفعيل Unity من الهاتف عبر GitHub
 
-إذا ظهر خطأ `Missing Unity License File`، شغّل يدويًا Workflow باسم `Request Unity manual activation file` من تبويب Actions. صُمم ليُرفع Artifact يحتوي ملف `Unity_v2022.3.40f1.alf`. في آخر تحقق آلي، رفض GitHub طلب `workflow_dispatch` ولم ينشئ ALF أو Artifact، لذلك لا تُعد الرخصة أو البناء ناجحين قبل ظهور Artifact وسجل ناجح فعليًا. عند نجاح التشغيل، نزّل ALF، ثم افتح [بوابة تفعيل Unity اليدوي](https://license.unity3d.com/manual)، وارفعه واختر Unity Personal، ثم نزّل ملف `.ulf`. انسخ محتوى ULF كاملًا إلى Secret باسم `UNITY_LICENSE` في إعدادات المستودع، وأضف `UNITY_EMAIL` و`UNITY_PASSWORD` إذا طلبتهما خطة Unity. بعد ذلك أعد تشغيل Workflow البناء.
+إذا ظهر خطأ `Missing Unity License File`، أنشئ ملف `.ulf` من Unity Hub عبر `Preferences > Licenses > Add > Get a free personal license`، ثم احفظ محتواه في GitHub Secret باسم `UNITY_LICENSE`، وأضف `UNITY_EMAIL` و`UNITY_PASSWORD`. شغّل Workflow باسم `Verify Unity license for CI` من تبويب Actions للتحقق من وجود الأسرار دون طباعة قيمها. تم إصلاح `workflow_dispatch` واختباره فعليًا؛ أما GameCI فقد أوقف Action القديم الذي كان يولد ALF، لذلك لم يعد Workflow ينشئ ALF أو Artifact، بل يتحقق من الأسرار بالطريقة الحالية الموثقة.
 
 ## الحالة الحالية
 

@@ -60,10 +60,11 @@ activation_workflow = root / ".github" / "workflows" / "request-unity-activation
 if activation_workflow.exists():
     activation_text = activation_workflow.read_text(encoding="utf-8", errors="replace")
     for token in [
-        "game-ci/unity-request-activation-file@v2",
-        "unityVersion: ${{ env.UNITY_VERSION }}",
-        "actions/upload-artifact@v4",
-        "steps.getManualLicenseFile.outputs.filePath",
+        "on:\n  workflow_dispatch:",
+        "secrets.UNITY_LICENSE",
+        "secrets.UNITY_EMAIL",
+        "secrets.UNITY_PASSWORD",
+        "GameCI no longer supports generating ALF files in CI.",
     ]:
         if token not in activation_text:
             errors.append(f"Unity activation workflow missing required token: {token}")
