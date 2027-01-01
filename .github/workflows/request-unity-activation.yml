@@ -1,6 +1,7 @@
 name: Request Unity manual activation file
 
-on: workflow_dispatch
+on:
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -26,4 +27,3 @@ jobs:
           path: ${{ steps.getManualLicenseFile.outputs.filePath }}
           if-no-files-found: error
           retention-days: 7
-***

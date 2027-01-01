@@ -27,7 +27,7 @@ required = [
     assets / "Editor" / "Phase2ProjectValidator.cs",
     assets / "Editor" / "BuildAutomation.cs",
     root / ".github" / "workflows" / "build.yml",
-    root / ".github" / "workflows" / "unity-activation.yml",
+    root / ".github" / "workflows" / "request-unity-activation.yml",
 ]
 for path in required:
     if not path.exists():
@@ -56,7 +56,7 @@ if workflow.exists():
         if token not in workflow_text:
             errors.append(f"Workflow missing required token: {token}")
 
-activation_workflow = root / ".github" / "workflows" / "unity-activation.yml"
+activation_workflow = root / ".github" / "workflows" / "request-unity-activation.yml"
 if activation_workflow.exists():
     activation_text = activation_workflow.read_text(encoding="utf-8", errors="replace")
     for token in [
