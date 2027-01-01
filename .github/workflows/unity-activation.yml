@@ -1,7 +1,7 @@
 name: Request Unity manual activation file
 
-on:
-  workflow_dispatch:
+"on":
+  workflow_dispatch: {}
 
 permissions:
   contents: read
