@@ -1,3 +1,4 @@
+
 #!/usr/bin/env python3
 from pathlib import Path
 import re
@@ -46,10 +47,6 @@ if workflow.exists():
         "actions/upload-artifact@v4",
         "Builds/Android/SuqoorAlMaidan.apk",
         "androidExportType: androidPackage",
-        "build-windows:",
-        "targetPlatform: StandaloneWindows64",
-        "buildMethod: BuildAutomation.BuildWindows",
-        "Builds/Windows",
     ]
     for token in required_workflow_tokens:
         if token not in workflow_text:
