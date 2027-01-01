@@ -76,6 +76,8 @@
 
 تم تأمين `WeaponController` ليمنع التلقيم أو إضافة الذخيرة عندما تكون مخازن السلاح غير مهيأة أو لا تحتوي على فهرس السلاح الحالي.
 
+تمت إضافة Workflow باسم `Request Unity manual activation file` يستخدم `game-ci/unity-request-activation-file@v2` ويرفع ملف ALF كـArtifact، مع توثيق تحويله إلى ULF عبر بوابة Unity وحفظه في Secret باسم `UNITY_LICENSE`. لم يتم تشغيل Workflow التفعيل أو إنشاء ملف ALF/ULF في هذه البيئة بعد.
+
 ## ما لم يمكن اختباره في هذه البيئة
 
 لا توجد في بيئة التنفيذ الحالية أدوات `Unity`, `Unity Editor`, `Android SDK`, `ADB`, `Gradle` أو مترجم C# مستقل. لذلك لم يتم الادعاء بتنفيذ ما يلي:

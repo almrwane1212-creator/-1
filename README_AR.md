@@ -65,6 +65,10 @@
 
 يحتوي المشروع على Workflow في `.github/workflows/build.yml` يفحص المصادر أولًا، ثم يجهز مهمتي بناء Android وWindows باستخدام Unity 2022.3.40f1، ويرفع APK ونسخة Windows كـArtifacts. يتطلب البناء الحقيقي إضافة أسرار Unity إلى إعدادات المستودع: `UNITY_LICENSE` و`UNITY_EMAIL` و`UNITY_PASSWORD`. لا يُعتبر البناء ناجحًا إلا بعد ظهور Run ناجح وArtifacts فعلية في GitHub Actions.
 
+### تفعيل Unity من الهاتف عبر GitHub
+
+إذا ظهر خطأ `Missing Unity License File`، شغّل يدويًا Workflow باسم `Request Unity manual activation file` من تبويب Actions. سيُرفع Artifact يحتوي ملف `Unity_v2022.3.40f1.alf`. نزّل الملف، ثم افتح [بوابة تفعيل Unity اليدوي](https://license.unity3d.com/manual)، وارفع ملف ALF واختر Unity Personal، ثم نزّل ملف `.ulf`. انسخ محتوى ملف ULF كاملًا إلى Secret باسم `UNITY_LICENSE` في إعدادات المستودع، وأضف `UNITY_EMAIL` و`UNITY_PASSWORD` إذا طلبتهما خطة Unity. بعد ذلك أعد تشغيل Workflow البناء. لا تعتبر الرخصة أو البناء ناجحين قبل ظهور Artifact وسجل ناجح فعليًا.
+
 ## الحالة الحالية
 
 تم تجهيز أنظمة التدريب والقائمة والانتقال والتحكم والحركة والأسلحة والصحة والذكاء الاصطناعي والأداء والمركبات والغنائم والمنطقة الآمنة والفحص الساكن. ما زالت المشاهد وPrefabs تحتاج تشغيل أداة Phase 2 داخل Unity لحفظها فعليًا، ولم يُثبت APK أو Windows Build قبل تنفيذ Unity وGitHub Actions بنجاح.

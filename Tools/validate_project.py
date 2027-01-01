@@ -27,6 +27,7 @@ required = [
     assets / "Editor" / "Phase2ProjectValidator.cs",
     assets / "Editor" / "BuildAutomation.cs",
     root / ".github" / "workflows" / "build.yml",
+    root / ".github" / "workflows" / "unity-activation.yml",
 ]
 for path in required:
     if not path.exists():
@@ -54,6 +55,18 @@ if workflow.exists():
     for token in required_workflow_tokens:
         if token not in workflow_text:
             errors.append(f"Workflow missing required token: {token}")
+
+activation_workflow = root / ".github" / "workflows" / "unity-activation.yml"
+if activation_workflow.exists():
+    activation_text = activation_workflow.read_text(encoding="utf-8", errors="replace")
+    for token in [
+        "game-ci/unity-request-activation-file@v2",
+        "unityVersion: ${{ env.UNITY_VERSION }}",
+        "actions/upload-artifact@v4",
+        "steps.getManualLicenseFile.outputs.filePath",
+    ]:
+        if token not in activation_text:
+            errors.append(f"Unity activation workflow missing required token: {token}")
 
 build_script = assets / "Editor" / "BuildAutomation.cs"
 if build_script.exists():
