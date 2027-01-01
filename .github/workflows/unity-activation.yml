@@ -2,6 +2,9 @@ name: Request Unity manual activation file
 
 "on":
   workflow_dispatch: {}
+  push:
+    paths:
+      - ".github/workflows/unity-activation.yml"
 
 permissions:
   contents: read
