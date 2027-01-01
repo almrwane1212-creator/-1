@@ -101,6 +101,7 @@ namespace SuqoorAlMaidan
 
         public void Reload()
         {
+            if (magazineAmmo == null || reserveAmmo == null || CurrentWeaponIndex >= magazineAmmo.Length || CurrentWeaponIndex >= reserveAmmo.Length) return;
             int needed = CurrentProfile.magazineSize - AmmoInMagazine;
             int amount = Mathf.Min(needed, ReserveAmmo);
             magazineAmmo[CurrentWeaponIndex] += amount;
@@ -109,7 +110,7 @@ namespace SuqoorAlMaidan
 
         public void AddAmmo(int amount)
         {
-            if (reserveAmmo == null || reserveAmmo.Length == 0 || amount <= 0) return;
+            if (reserveAmmo == null || reserveAmmo.Length == 0 || CurrentWeaponIndex >= reserveAmmo.Length || amount <= 0) return;
             reserveAmmo[CurrentWeaponIndex] += amount;
         }
     }

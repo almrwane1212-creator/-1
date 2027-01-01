@@ -204,7 +204,8 @@ if weapon.exists():
         "if (arsenal[i] == null) arsenal[i] = new WeaponProfile();",
         "arsenal[i].magazineSize = Mathf.Max(1, arsenal[i].magazineSize);",
         "arsenal[i].fireRate = Mathf.Max(0.01f, arsenal[i].fireRate);",
-        "if (reserveAmmo == null || reserveAmmo.Length == 0 || amount <= 0) return;",
+        "if (magazineAmmo == null || reserveAmmo == null || CurrentWeaponIndex >= magazineAmmo.Length || CurrentWeaponIndex >= reserveAmmo.Length) return;",
+        "if (reserveAmmo == null || reserveAmmo.Length == 0 || CurrentWeaponIndex >= reserveAmmo.Length || amount <= 0) return;",
     ]:
         if token not in weapon_text:
             errors.append(f"WeaponController missing runtime guard: {token}")
